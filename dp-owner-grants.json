@@ -1,0 +1,112 @@
+[
+	{
+		"action": "entity.read",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "ontology.read",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "ontology.manage",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "grant.delegate",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "delegation.revoke",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "admin.invite",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "cert.issue",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "machine.bind",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "seat.bind",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.discover",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.read",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.create",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.update",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.delete",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.submit_review",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.withdraw_review",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.approve",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.reject",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.request_changes",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.publish",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.unpublish",
+		"scope": {},
+		"delegable": true
+	},
+	{
+		"action": "kb.deprecate",
+		"scope": {},
+		"delegable": true
+	}
+]

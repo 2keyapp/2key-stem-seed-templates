@@ -1,8 +1,72 @@
 {
 	"$schema": "./schemas/catalog.schema.json",
 	"schemaVersion": 1,
-	"surfaces": [],
-	"platforms": [],
-	"hosts": {},
-	"products": {}
+	"surfaces": [
+		"vscode"
+	],
+	"platforms": [
+		"windows",
+		"macos",
+		"linux"
+	],
+	"hosts": {
+		"vscode": {
+			"surfaces": [
+				"vscode"
+			],
+			"licensedPlatforms": [
+				"desktop"
+			]
+		}
+	},
+	"products": {
+		"stemsketch": {
+			"displayName": "STEMSketch",
+			"description": "STEMSketch ontology knowledgebase for VS Code",
+			"isActive": true,
+			"resources": {},
+			"meters": {
+				"stemsketch.ai.tokens": {
+					"displayName": "AI tokens",
+					"unit": "token",
+					"aggregation": "sum",
+					"description": "AI model tokens used by the organization. Not priced yet."
+				},
+				"stemsketch.video.minutes": {
+					"displayName": "Video generation minutes",
+					"unit": "minute",
+					"aggregation": "sum",
+					"description": "Minutes of generated video. Not priced yet."
+				}
+			},
+			"offerings": {
+				"stemsketch": {
+					"displayName": "STEMSketch",
+					"resources": {},
+					"settings": {
+						"surfaces": [
+							"vscode"
+						],
+						"maxDevices": 3,
+						"package": "personal"
+					}
+				}
+			},
+			"plans": {
+				"stemsketch_starter": {
+					"displayName": "STEMSketch",
+					"description": "One user of STEMSketch in VS Code, on up to 3 devices.",
+					"offerings": {
+						"stemsketch": 1
+					},
+					"pricings": {
+						"monthly": {
+							"currency": "USD",
+							"basePrice": 10
+						}
+					}
+				}
+			}
+		}
+	}
 }

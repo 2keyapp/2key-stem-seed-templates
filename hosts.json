@@ -1,4 +1,15 @@
 {
-	"productNames": [],
-	"hosts": {}
+	"productCodes": [
+		"stemsketch"
+	],
+	"hosts": {
+		"vscode": {
+			"offeringCodes": [
+				"stemsketch"
+			],
+			"licensedPlatforms": [
+				"desktop"
+			]
+		}
+	}
 }
