@@ -1,0 +1,702 @@
+{
+	"generation": 1,
+	"serviceId": "stemsketch",
+	"actions": [
+		{
+			"action": "entity.read",
+			"description": "Read org STEMSketch metadata"
+		},
+		{
+			"action": "ontology.read",
+			"description": "Read ontology taxonomy under scope"
+		},
+		{
+			"action": "ontology.manage",
+			"description": "Create/rename/reparent ontology nodes under scope"
+		},
+		{
+			"action": "grant.delegate",
+			"description": "Issue attenuated ontology-scoped grants"
+		},
+		{
+			"action": "delegation.revoke",
+			"description": "Revoke delegated grants under scope"
+		},
+		{
+			"action": "admin.invite",
+			"description": "Invite org / ontology admin"
+		},
+		{
+			"action": "cert.issue",
+			"description": "Sign downstream machine credentials"
+		},
+		{
+			"action": "machine.bind",
+			"description": "Bind automation / import bot"
+		},
+		{
+			"action": "seat.bind",
+			"description": "Bind permanent machine seat in Billing"
+		},
+		{
+			"action": "kb.discover",
+			"description": "Discover artifact existence without full content"
+		},
+		{
+			"action": "kb.read",
+			"description": "Read knowledge artifact content"
+		},
+		{
+			"action": "kb.create",
+			"description": "Create knowledge artifact"
+		},
+		{
+			"action": "kb.update",
+			"description": "Update draft / editable artifact"
+		},
+		{
+			"action": "kb.delete",
+			"description": "Delete artifact (state-gated at PEP)"
+		},
+		{
+			"action": "kb.submit_review",
+			"description": "Submit artifact for review (not make-live)"
+		},
+		{
+			"action": "kb.withdraw_review",
+			"description": "Withdraw artifact from review back to draft"
+		},
+		{
+			"action": "kb.approve",
+			"description": "Approve artifact in review"
+		},
+		{
+			"action": "kb.reject",
+			"description": "Reject artifact in review"
+		},
+		{
+			"action": "kb.request_changes",
+			"description": "Request changes (return to draft)"
+		},
+		{
+			"action": "kb.publish",
+			"description": "Make artifact live in the knowledgebase"
+		},
+		{
+			"action": "kb.unpublish",
+			"description": "Remove artifact from live knowledgebase"
+		},
+		{
+			"action": "kb.deprecate",
+			"description": "Mark live artifact deprecated"
+		}
+	],
+	"scopeDimensions": [
+		{
+			"dimension": "entity",
+			"algebra": "exact"
+		},
+		{
+			"dimension": "ontology",
+			"algebra": "path_prefix"
+		},
+		{
+			"dimension": "artifact",
+			"algebra": "path_prefix"
+		},
+		{
+			"dimension": "environment",
+			"algebra": "set"
+		}
+	],
+	"profiles": [
+		{
+			"profile": "kb_root",
+			"permissions": [
+				{
+					"action": "entity.read",
+					"scope": {},
+					"delegable": true
+				},
+				{
+					"action": "ontology.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "ontology.manage",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "delegation.revoke",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "admin.invite",
+					"scope": {},
+					"delegable": true
+				},
+				{
+					"action": "cert.issue",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "machine.bind",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "seat.bind",
+					"scope": {},
+					"delegable": true
+				},
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.create",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.update",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.delete",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.submit_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.withdraw_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.approve",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.reject",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.request_changes",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.publish",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.unpublish",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.deprecate",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				}
+			]
+		},
+		{
+			"profile": "ontology_admin",
+			"permissions": [
+				{
+					"action": "ontology.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "ontology.manage",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "delegation.revoke",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.create",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.update",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.delete",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.submit_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.withdraw_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.approve",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.reject",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.request_changes",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "kb.publish",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.unpublish",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.deprecate",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "author",
+			"permissions": [
+				{
+					"action": "ontology.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.create",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.update",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.delete",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.submit_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.withdraw_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.approve",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "kb.publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "kb.unpublish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		},
+		{
+			"profile": "reviewer",
+			"permissions": [
+				{
+					"action": "ontology.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.approve",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.reject",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.request_changes",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.create",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "kb.publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		},
+		{
+			"profile": "publisher",
+			"permissions": [
+				{
+					"action": "ontology.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.publish",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.unpublish",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.deprecate",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.approve",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		},
+		{
+			"profile": "viewer",
+			"permissions": [
+				{
+					"action": "ontology.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.update",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "kb.publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		},
+		{
+			"profile": "kb_bot",
+			"permissions": [
+				{
+					"action": "kb.discover",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.read",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.create",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.update",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.submit_review",
+					"scope": {
+						"ontology": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "kb.approve",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "kb.publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "grant.delegate",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		}
+	]
+}
